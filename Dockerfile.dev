@@ -1,0 +1,21 @@
+# Development Dockerfile for testing and linting
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml README.md ./
+COPY src/ ./src/
+COPY tests/ ./tests/
+COPY configs/ ./configs/
+
+# Install the framework in editable mode plus dev packages
+RUN pip install --no-cache-dir -e .
+RUN pip install --no-cache-dir pytest ruff black mypy
+
+# Keep container running or run pytest by default
+CMD ["pytest"]

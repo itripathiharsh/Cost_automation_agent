@@ -1,0 +1,20 @@
+# Minimal / Barebone Configuration profile
+logging:
+  level: "WARNING"
+
+instrumentation:
+  function: "record"
+
+service_types: []
+
+scanner:
+  default_ignored_paths:
+    - ".git"
+
+llm:
+  provider: "mock"
+  confidence_threshold: 0.0
+  semantic_cache_enabled: false
+
+cache:
+  enabled: false

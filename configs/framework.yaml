@@ -1,0 +1,35 @@
+# Default Configuration for Repository Governance Framework
+
+logging:
+  level: "INFO"
+  success_pattern: "[COST][SUCCESS]"
+  failure_pattern: "[COST][FAILED]"
+
+instrumentation:
+  function: "record_event"
+  timer_variable: "start_time"
+
+service_types:
+  - LLM
+  - STT
+  - TTS
+  - API
+  - Embeddings
+  - Vision
+  - OCR
+
+scanner:
+  default_ignored_paths:
+    - "venv"
+    - ".git"
+    - "node_modules"
+    - "__pycache__"
+    - "build"
+    - "dist"
+    - "tests"
+    - "migrations"
+
+llm:
+  provider: "claude"
+  confidence_threshold: 0.95
+  semantic_cache_enabled: true

@@ -1,0 +1,27 @@
+# Performance Testing / Tuning Configuration profile
+logging:
+  level: "ERROR"
+
+instrumentation:
+  function: "record_event"
+  timer_variable: "start_time"
+
+service_types:
+  - LLM
+
+scanner:
+  default_ignored_paths:
+    - "venv"
+    - ".git"
+    - "__pycache__"
+    - "tests"
+
+llm:
+  provider: "mock"
+  confidence_threshold: 0.50
+  semantic_cache_enabled: true
+
+cache:
+  enabled: true
+  cache_dir: ".governance/cache_perf"
+  invalidation_policy: "ON_CHANGE"

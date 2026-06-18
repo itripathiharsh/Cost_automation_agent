@@ -1,0 +1,33 @@
+# Continuous Integration (CI) Configuration profile
+logging:
+  level: "INFO"
+  success_pattern: "[COST][SUCCESS]"
+  failure_pattern: "[COST][FAILED]"
+
+instrumentation:
+  function: "record_event"
+  timer_variable: "start_time"
+
+service_types:
+  - LLM
+  - API
+
+scanner:
+  default_ignored_paths:
+    - "venv"
+    - ".git"
+    - "node_modules"
+    - "__pycache__"
+    - "tests"
+
+llm:
+  provider: "mock"
+  confidence_threshold: 0.80
+  semantic_cache_enabled: true
+  timeout_seconds: 10
+  max_retries: 1
+
+cache:
+  enabled: true
+  cache_dir: ".governance/cache"
+  invalidation_policy: "ALWAYS"

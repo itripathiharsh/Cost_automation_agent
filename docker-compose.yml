@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  governance:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/repo
+    command: ["scan", "/repo"]
+
+  dev-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+    command: ["pytest"]
