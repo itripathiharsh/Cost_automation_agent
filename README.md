@@ -33,9 +33,6 @@ repository-governance-framework/
 │       ├── utils/            # Helper utilities and logger setup
 │       ├── exceptions.py     # Component error classes
 │       └── main.py           # CLI Bootstrapper
-├── tests/
-│   ├── unit/                 # Unit tests (models, container, exceptions)
-│   └── integration/          # Integration pipelines
 └── pyproject.toml            # Project packaging specification
 ```
 
